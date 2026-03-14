@@ -137,8 +137,6 @@ http://localhost:8080/h2-console/
 | Password     |                              |
 
 
-![Image h2-console](assets/h2console.png)
-
 ## Swagger
 To access the API documentation created by Swagger, simply copy this path into your browser.
 ```
