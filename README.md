@@ -68,7 +68,7 @@ and follow the steps below on `endpoints`
 <hr>
 
 ##  Architecture
-
+![Diagram UML](assets/UML_Diagram.png)
 Was created the entity Wallet and Transaction, on h2-database the parameter The `@Entity` annotation allows JPA to map the class to a database table like this:
 
 | WALLET (field) | type       |
