@@ -30,6 +30,8 @@ During technical assessments, we will ask you about your decisions, trade-offs, 
 
 <hr>
 
+# Overview API
+
 ## Technologies
 
 - Java LTS
@@ -81,7 +83,7 @@ and follow the steps below on `endpoints`
 
 ##  Explain the structure
 
-I create the entity Wallet and Transaction, on h2-database the parameter The `@Entity` annotation allows JPA to map the class to a database table like this:
+Was created the entity Wallet and Transaction, on h2-database the parameter The `@Entity` annotation allows JPA to map the class to a database table like this:
 
 | WALLET (field) | type       |
 |----------------|------------|
@@ -98,6 +100,8 @@ I create the entity Wallet and Transaction, on h2-database the parameter The `@E
 | CREATED_AT          | TimeStamp   |
 | FROM_WALLET_ID      | FK - Wallet |
 | TO_WALLET_ID        | FK - Wallet |
+
+This table make the system talk with persiste data
 
 #### Why use BigDecimal
 Using BigDecimal instead of double or float, which the computers can't represent many decimal numbers. Imagine a Banking system Balance: 100.00
@@ -131,6 +135,8 @@ http://localhost:8080/h2-console/
 | JDBC URL     | jdbc:h2:file:./data/walletdb |
 | User Name    | sa                           |
 | Password     |                              |
+
+
 ![Image h2-console](assets/h2console.png)
 
 ## Swagger
@@ -148,25 +154,33 @@ http://localhost:8080/swagger-ui/index.html
 | `/wallets`      | POST     | Create a new Wallet              |
 | `/wallets/{id}` | GET      | list the wallet with selected id |
 
+#### `POST` /wallets
+create a new wallet on the system
+```
+POST http://localhost:8080/wallets
+```
 
-### Create Wallet
-#### Endpoint POST: /wallets
-localhost:8080/wallets
-<br>Request Body - JSON
+Request Body
+
 ```json
     {
-  "accountNumber": "ACC001",
-  "balance": 100
-}
+      "accountNumber": "ACC001",
+      "balance": 100
+    }
 ```
 ##### Notes:
-<ul>
-    <li>accountNumber is required</li>
-    <li>balance is optional (if isn't provide will start with a balance zero)</li>
-</ul>
+- accountNumber is required
+- balance is optional (if isn't provide will start with a balance zero)
 
-#### Endpoint GET: /wallets/{id}
-localhost:8080/wallets/1
+
+<hr>
+
+#### `GET` /wallets/{id}
+Get all the data on the wallet selected, it must have the id to work.
+```
+GET localhost:8080/wallets/1
+```
+Response:
 ```json
     {
       "accountNumber": "ACC001",
@@ -175,12 +189,19 @@ localhost:8080/wallets/1
       "id": 1
     }
 ```
-##### Notes:
-<ul>
-    <li>It must have the ID when start the GET action</li>
-</ul>
 
 
+<hr>
+
+#### `GET` /wallets/{id}/balance
+Get the balance from selected wallet, it must have the id to work
+```
+GET localhost:8080/wallets/1/balance
+```
+Response:
+```json
+    100
+```
 
 
 
