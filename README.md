@@ -1,36 +1,21 @@
-# Global Bank Internship Coding Challenge
+# Overview API
 
-Welcome to the SumUp internship coding challenge!
+This project was developed as part of the **SumUp Global Bank Internship Coding Challenge**.
 
-In this coding challenge, we kindly ask you to implement a simple wallet API that allows users to manage their wallets.
+The goal of this challenge is to build a simple RESTful API capable of managing digital wallets. The system allows users to create wallets and perform basic financial operations while keeping track of transactions and balances.
 
-## Your task
-The API should allow users to perform the following operations:
+For this implementation, the API was built using **Java and Spring Boot**, following a layered architecture to keep the code organized and maintainable. Wallets and transactions are persisted using **Spring Data JPA** with an **H2 database** for local development.
+
+### Challenge Requirements
+
+The API must support the following operations:
+
 1. Create a wallet
 2. View a wallet balance
 3. Deposit money to a wallet
 4. Withdraw money from a wallet
 
-The API must be built using either Java/Kotlin or Golang and must use a RESTful API to interact with the wallets.
-
-The source code must include:
-1. The source code for the API
-2. Instructions on how to set up and run the API locally
-3. Instructions on how to test the API
-4. The README file should include a brief overview of the API, the technologies used, and any additional notes or comments that you would like to share with the interviewers
-
-There are no other specific requirements, and you are free to make your design and implementation decisions.
-
-## Note on Using AI Tools
-> ⚠️ At SumUp, we encourage the responsible use of AI tools to support learning, productivity, and problem-solving.
-
-AI can be a helpful assistant, but your understanding matters most. Any code or solutions generated with AI must be fully tested, validated, and understood by you.
-
-During technical assessments, we will ask you about your decisions, trade-offs, and reasoning behind your implementation. AI can assist in generating code or ideas, but we will be looking for your understanding of the concepts, architecture, and technical choices.
-
-<hr>
-
-# Overview API
+The objective of this project is to demonstrate backend API design, REST principles, and safe handling of monetary values in a financial context.
 
 ## Technologies
 
@@ -52,7 +37,8 @@ During technical assessments, we will ask you about your decisions, trade-offs, 
 | spring-boot-starter-validation | Request validation             |
 
 
-## How prepare to run
+## Setup - How to Run the Project
+
 Make sure you have the following installed on your machine:
 - Java LTS 25
 - Maven 3.9.14
@@ -81,7 +67,7 @@ Or you can open your project on cmd, and run:
 and follow the steps below on `endpoints`
 <hr>
 
-##  Explain the structure
+##  Architecture
 
 Was created the entity Wallet and Transaction, on h2-database the parameter The `@Entity` annotation allows JPA to map the class to a database table like this:
 
@@ -101,7 +87,7 @@ Was created the entity Wallet and Transaction, on h2-database the parameter The 
 | FROM_WALLET_ID      | FK - Wallet |
 | TO_WALLET_ID        | FK - Wallet |
 
-This table make the system talk with persiste data
+These tables allow the system to persist and manage wallet and transaction data.
 
 #### Why use BigDecimal
 Using BigDecimal instead of double or float, which the computers can't represent many decimal numbers. Imagine a Banking system Balance: 100.00
@@ -121,6 +107,110 @@ The project uses a **layered architecture** where each layer has a specific resp
 - `dto/` → Data Transfer Objects used for request and response payloads between the API and the client
 
 
+
+<hr>
+
+
+## Endpoints
+| api endpoints              | Protocol | Description                      |
+|----------------------------|----------|----------------------------------|
+| `/hello`                   | GET      | Test endpoint                    |
+| `/wallets`                 | POST     | Create a new Wallet              |
+| `/wallets/{id}`            | GET      | list the wallet with selected id |
+| `/transactions/deposit/`   | POST     | Deposit money into wallet        |
+| `/transactions/withdraw/`  | POST     | Withdraw money into wallet       |
+
+### 1. Create a wallet
+#### `POST` /wallets
+create a new wallet in the system
+```
+POST http://localhost:8080/wallets
+```
+
+Request Body
+
+```json
+    {
+      "accountNumber": "ACC001",
+      "balance": 100
+    }
+```
+##### Notes:
+- accountNumber is required
+- balance is optional (if isn't provide will start with a balance zero)
+
+
+
+<hr>
+
+### 2. Deposit money into the wallet
+#### `POST` /transactions/deposit/
+Deposits money into an existing wallet
+```
+POST http://localhost:8080/transactions/deposit/
+```
+
+Request Body
+
+```json
+    {
+      "walletId": 1,
+      "amount": 100
+    }
+```
+
+<hr>
+
+
+### 3. Check the wallet balance
+#### `GET` /wallets/{id}/balance
+Get the balance from selected wallet, it must have the id to work
+```
+GET localhost:8080/wallets/1/balance
+```
+Response:
+```json
+    100
+```
+
+<hr>
+
+
+
+### 4. Withdraw money from the wallet
+#### `POST` /transactions/withdraw/
+Withdraws money from an existing wallet
+This operation decreases the balance of the specified wallet
+```
+POST http://localhost:8080/transactions/withdraw/
+```
+
+Request Body
+
+```json
+    {
+      "walletId": 1,
+      "amount": 100
+    }
+```
+
+<hr>
+
+### 5. Check all the data into wallet
+#### `GET` /wallets/{id}
+Get all the data in the wallet selected, it must have the id to work.
+```
+GET localhost:8080/wallets/1
+```
+Response:
+```json
+    {
+      "accountNumber": "ACC001",
+      "balance": 100,
+      "createdAt": "2026-03-14T09:52:28.56764",
+      "id": 1
+    }
+```
 
 <hr>
 
@@ -144,64 +234,6 @@ http://localhost:8080/swagger-ui/index.html
 ```
 
 <hr>
-
-## Endpoints
-| api endpoints   | Protocol | Description                      |
-|-----------------|----------|----------------------------------|
-| `/hello`        | GET      | Test endpoint                    |
-| `/wallets`      | POST     | Create a new Wallet              |
-| `/wallets/{id}` | GET      | list the wallet with selected id |
-
-#### `POST` /wallets
-create a new wallet on the system
-```
-POST http://localhost:8080/wallets
-```
-
-Request Body
-
-```json
-    {
-      "accountNumber": "ACC001",
-      "balance": 100
-    }
-```
-##### Notes:
-- accountNumber is required
-- balance is optional (if isn't provide will start with a balance zero)
-
-
-<hr>
-
-#### `GET` /wallets/{id}
-Get all the data on the wallet selected, it must have the id to work.
-```
-GET localhost:8080/wallets/1
-```
-Response:
-```json
-    {
-      "accountNumber": "ACC001",
-      "balance": 100,
-      "createdAt": "2026-03-14T09:52:28.56764",
-      "id": 1
-    }
-```
-
-
-<hr>
-
-#### `GET` /wallets/{id}/balance
-Get the balance from selected wallet, it must have the id to work
-```
-GET localhost:8080/wallets/1/balance
-```
-Response:
-```json
-    100
-```
-
-
 
 
 ## Referencies
