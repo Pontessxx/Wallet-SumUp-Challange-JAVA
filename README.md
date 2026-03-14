@@ -27,3 +27,10 @@ There are no other specific requirements, and you are free to make your design a
 AI can be a helpful assistant, but your understanding matters most. Any code or solutions generated with AI must be fully tested, validated, and understood by you.
 
 During technical assessments, we will ask you about your decisions, trade-offs, and reasoning behind your implementation. AI can assist in generating code or ideas, but we will be looking for your understanding of the concepts, architecture, and technical choices.
+
+
+# Swagger
+
+```
+http://localhost:8080/swagger-ui/index.html
+```
