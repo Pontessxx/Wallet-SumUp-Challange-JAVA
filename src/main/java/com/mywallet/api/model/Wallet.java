@@ -1,5 +1,6 @@
 package com.mywallet.api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -25,10 +26,11 @@ public class Wallet {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-
+    @JsonIgnore
     @OneToMany(mappedBy = "fromWallet")
     private List<Transaction> outgoingTransactions;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "toWallet")
     private List<Transaction> incomingTransactions;
 

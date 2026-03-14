@@ -28,9 +28,72 @@ AI can be a helpful assistant, but your understanding matters most. Any code or 
 
 During technical assessments, we will ask you about your decisions, trade-offs, and reasoning behind your implementation. AI can assist in generating code or ideas, but we will be looking for your understanding of the concepts, architecture, and technical choices.
 
+# How prepare and Run
+
+
+# Endpoints
+| api endpoints | Protocol | Description         |
+|---------------|----------|---------------------|
+| `/hello`      | GET      | Test endpoint       |
+| `/wallets`    | POST     | Create a new Wallet |
+
+
+### Create Wallet
+#### Endpoint
+localhost:8080/wallets
+<br>Request Body - JSON
+```json
+    {
+      "accountNumber": "ACC001",
+      "balance": 100
+    }
+```
+#### Notes:
+<ul>
+    <li>accountNumber is required</li>
+    <li>balance is optional (if isn't provide will start with a balance zero)</li>
+</ul>
+
+
+# Explain the code
+I create the entity Wallet and Transaction, on h2-database the parameter `entity` make tables.
+
+| WALLET (field) | type       |
+|----------------|------------|
+| ID             | int        |
+| ACCOUNT_NUMBER | String     |
+| BALANCE        | BigDecimal |
+| CREATED_AT     | TimeStamp  |
+
+| TRANSACTION (field) | type        |
+|---------------------|-------------|
+| ID                  | int         |
+| AMOUNT              | BigDecimal  |
+| TYPE                | Enum        |
+| CREATED_AT          | TimeStamp   |
+| FROM_WALLET_ID      | FK - Wallet |
+| TO_WALLET_ID        | FK - Wallet |
+
+Using BigDecimal unless double or float, which the computers can't represent many decimal numbers. Imagine a Banking system Balance: 100.00
+</br>Deposit: 0.10
+</br>Deposit: 0.10
+</br>Deposit: 0.10
+</br> Using `double` you might get *100.29999999999998*, This is why use BigDecimal because stores numbers as exact decimal values
 
 # Swagger
 
 ```
 http://localhost:8080/swagger-ui/index.html
 ```
+
+# H2 database
+```
+http://localhost:8080/h2-console/
+```
+|             | LOGIN                   |
+|-------------|-------------------------|
+|Driver Class | org.h2.Driver           |
+|JDBC URL | jdbc:h2:file:./data/walletdb |
+|User Name | sa                      |
+| Password |                         |
+
