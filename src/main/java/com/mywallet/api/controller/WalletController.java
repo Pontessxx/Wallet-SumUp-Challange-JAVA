@@ -18,6 +18,14 @@ public class WalletController {
         this.walletService = walletService;
     }
 
+    /**
+     * Creates a new wallet in the system
+     * If an initial balance isn't provided, will be initiated with zero
+     * Negative balances aren't allowed ( when created )
+     *
+     * @param request DTO containing the wallet creation data
+     * @return the wallet created and persisted in the system
+     **/
     @Operation(
             summary = "Create new Wallet",
             description = "Create a new wallet on system\n" +
@@ -29,11 +37,34 @@ public class WalletController {
         return walletService.createWallet(request);
     }
 
+
+    /**
+     * Retrives a wallet by its identifier
+     *
+     * @param id unique identifier of the wallet
+     * @return the wallet associated with the ID
+     * @throws RuntimeException if the wallet doesn't exist
+     **/
+    @Operation(
+            summary = "Get the Wallet associated with the ID",
+            description = "Retrieves a wallet by its identifier"
+    )
     @GetMapping("/{id}")
     public  Wallet getWallet(@PathVariable Long id){
         return walletService.getWallet(id);
     }
 
+    /**
+     * Retrives the current balance of the wallet
+     *
+     * @param id unique identifier of the wallet
+     * @return the current balance of the wallet
+     * @throws RuntimeException if the wallet doesn't exist
+     **/
+    @Operation(
+            summary = "Get the current Balance of the wallet",
+            description = "Retrieves the current balance from wallet by its identifier"
+    )
     @GetMapping("/{id}/balance")
     public BigDecimal getWalletBalance(@PathVariable Long id){
         return walletService.getWallet(id).getBalance();
