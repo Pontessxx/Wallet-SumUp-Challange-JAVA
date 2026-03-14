@@ -1,9 +1,9 @@
 package com.mywallet.api.service;
 
+import com.mywallet.api.dto.WalletRequest;
 import com.mywallet.api.model.Wallet;
 import com.mywallet.api.repository.WalletRepository;
 import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
 
 @Service
@@ -16,18 +16,25 @@ public class WalletService {
     }
 
     /**
-     * TODO:
-     * View a wallet balance
-     * Deposit money to a wallet
-     * Withdraw money from a wallet
-     */
-    public Wallet createWallet(Wallet wallet) {
+     * Create a new wallet on system
+     * Except when balance isn't there, the balance start with zero.
+     * Balance with numbers below zero isn't permitted
+     *
+     * @param request DTO containing the wallet creation data
+     * @return wallet created and persisted on system ( db )
+     *
+     **/
+    public Wallet createWallet(WalletRequest request){
 
         // If balance is null -> start with zero
+        Wallet wallet = new Wallet();
+        wallet.setAccountNumber(request.getAccountNumber());
+        wallet.setBalance(request.getBalance());
+
         if (wallet.getBalance() == null) {
             wallet.setBalance(BigDecimal.ZERO);
         }
-        // the balance can not be smaller than zero when created
+
         if (wallet.getBalance().compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Initial balance cannot be negative");
         }
@@ -35,6 +42,14 @@ public class WalletService {
         return walletRepository.save(wallet);
     }
 
+    /**
+     * Retrives a wallet by its identifier
+     *
+     * @param id wallet identifier
+     * @return wallet found
+     * @throws RuntimeException if wallet doesn't exist
+     *
+     **/
     public Wallet getWallet(Long id){
         return walletRepository.findById(id).orElseThrow(()-> new RuntimeException("Wallet id not found"));
     }

@@ -11,7 +11,11 @@ import java.util.Map;
 @RestController
 @RequestMapping("/hello")
 public class HelloController {
-
+    /**
+     * Health check API
+     * returns a message "Hello this is my api working" in the navigator
+     * @return ResponseEntity with status message
+     **/
     @Operation(
             summary = "Health check API",
             description = "Endpoint hello - checking the api"
