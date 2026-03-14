@@ -8,28 +8,56 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ *   Represents the Entity wallet in the system</br>
+ *   A wallet stores a monetary balance and keeps track of all financial transaction associated with it</br>
+ *   Each wallet has a UNIQUE identifier (ID)
+ **/
 @Entity
 public class Wallet {
 
-    // ID column
+    /**
+     * Unique ID associated with the wallet
+     **/
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // String for save the name
+
+    /**
+     * Account number String associated with the wallet
+     **/
     private String accountNumber;
 
+
+    /**
+     * Current balance of the wallet</br>
+     * Initialize with Zero to ensure that a wallet always starts with a valid monetary value
+     **/
     @Column(nullable = false)
     private BigDecimal balance = BigDecimal.ZERO;
 
-    // createAt column that correspond when the count was created
+
+    /**
+     * Timestamp indicating when was created
+     **/
     @CreationTimestamp
     private LocalDateTime createdAt;
 
+
+    /**
+     * List of transaction where this wallet is the sender </br>
+     * Represent the outgoing funds
+     **/
     @JsonIgnore
     @OneToMany(mappedBy = "fromWallet")
     private List<Transaction> outgoingTransactions;
 
+
+    /**
+     * List of transaction where this wallet is the receives</br>
+     * Represent the incoming funds
+     **/
     @JsonIgnore
     @OneToMany(mappedBy = "toWallet")
     private List<Transaction> incomingTransactions;

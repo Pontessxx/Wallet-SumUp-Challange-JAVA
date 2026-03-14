@@ -16,9 +16,9 @@ public class WalletService {
     }
 
     /**
-     * Create a new wallet on system
-     * Except when balance isn't there, the balance start with zero.
-     * Balance with numbers below zero isn't permitted
+     * Create a new wallet on system</br>
+     * Except when balance isn't there, the balance start with zero.</br>
+     * Balance with numbers below zero isn't permitted</br>
      *
      * @param request DTO containing the wallet creation data
      * @return wallet created and persisted on system ( db )

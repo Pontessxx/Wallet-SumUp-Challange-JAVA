@@ -9,29 +9,55 @@ import java.time.LocalDateTime;
 @Entity
 public class Transaction {
 
+    /**
+     * Unique ID associated with the transaction
+     **/
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
+    /**
+     * Monetary amount involved in the transaction
+     **/
     @Column(nullable = false)
     private BigDecimal amount;
 
-    // Using EnumType.String like array with 3 types:
-    //    DEPOSIT,
-    //    WITHDRAW,
-    //    TRANSFER
-    // to ensure that if the order in an enum is changed, there aren't problems. Because it creates one number for each type
+
+    /**
+     * Type of the transaction.</br>
+     * The type defines how the transaction affects wallet balances.
+     * <ul>
+     *     <li>DEPOSIT - funds are added to a wallet</li>
+     *     <li>WITHDRAW - funds are removed from a wallet</li>
+     *     <li>TRANSFER - funds are moved between two wallets</li>
+     * </ul>
+     **/
     @Enumerated(EnumType.STRING)
     private TransactionType type;
 
 
+    /**
+     * Timestamp indicating when was created
+     **/
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    // any transaction must have account address
+
+    /**
+     * Wallet that initiated the transaction
+     * </br>
+     * This field is required because every transaction must have a source wallet
+     **/
     @ManyToOne(optional = false)
     private Wallet fromWallet;
 
+
+    /**
+     * Wallet receiving the Transaction
+     * </br>
+     * This field maybe null for withdrawals where funds leave the system
+     **/
     @ManyToOne
     private Wallet toWallet;
 

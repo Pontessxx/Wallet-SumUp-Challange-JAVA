@@ -12,7 +12,7 @@ import java.util.Map;
 @RequestMapping("/hello")
 public class HelloController {
     /**
-     * Health check API
+     * Health check API</br>
      * returns a message "Hello this is my api working" in the navigator
      * @return ResponseEntity with status message
      **/

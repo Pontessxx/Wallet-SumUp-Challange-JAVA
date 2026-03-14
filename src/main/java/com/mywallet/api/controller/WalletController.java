@@ -54,6 +54,7 @@ public class WalletController {
         return walletService.getWallet(id);
     }
 
+
     /**
      * Retrives the current balance of the wallet
      *
