@@ -18,4 +18,9 @@ public class WalletController {
     public Wallet createWallet(@RequestBody Wallet wallet) {
         return walletService.createWallet(wallet);
     }
+
+    @GetMapping("/{id}")
+    public  Wallet getWallet(@PathVariable Long id){
+        return walletService.getWallet(id);
+    }
 }

@@ -32,14 +32,15 @@ During technical assessments, we will ask you about your decisions, trade-offs, 
 
 
 # Endpoints
-| api endpoints | Protocol | Description         |
-|---------------|----------|---------------------|
-| `/hello`      | GET      | Test endpoint       |
-| `/wallets`    | POST     | Create a new Wallet |
+| api endpoints   | Protocol | Description                      |
+|-----------------|----------|----------------------------------|
+| `/hello`        | GET      | Test endpoint                    |
+| `/wallets`      | POST     | Create a new Wallet              |
+| `/wallets/{id}` | GET      | list the wallet with selected id |
 
 
 ### Create Wallet
-#### Endpoint
+#### Endpoint POST: /wallets
 localhost:8080/wallets
 <br>Request Body - JSON
 ```json
@@ -54,7 +55,20 @@ localhost:8080/wallets
     <li>balance is optional (if isn't provide will start with a balance zero)</li>
 </ul>
 
-
+#### Endpoint GET: /wallets/{id}
+localhost:8080/wallets/1
+```json
+    {
+      "accountNumber": "ACC001",
+      "balance": 100,
+      "createdAt": "2026-03-14T09:52:28.56764",
+      "id": 1
+    }
+```
+#### Notes:
+<ul>
+    <li>It must have the ID when start the GET action</li>
+</ul>
 # Explain the code
 I create the entity Wallet and Transaction, on h2-database the parameter `entity` make tables.
 

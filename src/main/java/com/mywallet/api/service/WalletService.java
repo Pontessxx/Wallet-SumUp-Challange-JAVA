@@ -15,6 +15,12 @@ public class WalletService {
         this.walletRepository = walletRepository;
     }
 
+    /**
+     * TODO:
+     * View a wallet balance
+     * Deposit money to a wallet
+     * Withdraw money from a wallet
+     */
     public Wallet createWallet(Wallet wallet) {
 
         // If balance is null -> start with zero
@@ -27,5 +33,9 @@ public class WalletService {
         }
 
         return walletRepository.save(wallet);
+    }
+
+    public Wallet getWallet(Long id){
+        return walletRepository.findById(id).orElseThrow(()-> new RuntimeException("Wallet id not found"));
     }
 }
