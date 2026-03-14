@@ -28,49 +28,60 @@ AI can be a helpful assistant, but your understanding matters most. Any code or 
 
 During technical assessments, we will ask you about your decisions, trade-offs, and reasoning behind your implementation. AI can assist in generating code or ideas, but we will be looking for your understanding of the concepts, architecture, and technical choices.
 
-# How prepare and Run
+<hr>
+
+## Technologies
+
+- Java LTS
+- Spring Boot
+- Spring Web MVC
+- Spring Data JPA
+- H2 Database
+- Swagger / OpenAPI (Springdoc)
+- Maven
+### Main Dependencies
+
+| Dependency                     | Purpose                        |
+|--------------------------------|--------------------------------|
+| spring-boot-starter-webmvc     | REST API development           |
+| spring-boot-starter-data-jpa   | ORM and database interaction   |
+| h2                             | In-memory database             |
+| springdoc-openapi              | API documentation with Swagger |
+| spring-boot-starter-validation | Request validation             |
 
 
-# Endpoints
-| api endpoints   | Protocol | Description                      |
-|-----------------|----------|----------------------------------|
-| `/hello`        | GET      | Test endpoint                    |
-| `/wallets`      | POST     | Create a new Wallet              |
-| `/wallets/{id}` | GET      | list the wallet with selected id |
+## How prepare to run
+Make sure you have the following installed on your machine:
+- Java LTS 25
+- Maven 3.9.14
+- Git 2.53.x
 
+In my pc the version was java 17.0.10 LTS, but that's no problem because java has backward compatibility 
 
-### Create Wallet
-#### Endpoint POST: /wallets
-localhost:8080/wallets
-<br>Request Body - JSON
-```json
-    {
-      "accountNumber": "ACC001",
-      "balance": 100
-    }
+### Download JAVA and MAVEN
+
+Tutorial: made by [OSTechHelp](https://www.youtube.com/watch?v=lIUeFkR37VI)
+- https://maven.apache.org/download.cgi
+- https://www.oracle.com/java/technologies/downloads/#java25
+- https://git-scm.com/install/windows
+
+## Run the application
+clone the repository:
 ```
-#### Notes:
-<ul>
-    <li>accountNumber is required</li>
-    <li>balance is optional (if isn't provide will start with a balance zero)</li>
-</ul>
-
-#### Endpoint GET: /wallets/{id}
-localhost:8080/wallets/1
-```json
-    {
-      "accountNumber": "ACC001",
-      "balance": 100,
-      "createdAt": "2026-03-14T09:52:28.56764",
-      "id": 1
-    }
+https://github.com/sumup-challenges/HenriquePontes.git
 ```
-#### Notes:
-<ul>
-    <li>It must have the ID when start the GET action</li>
-</ul>
-# Explain the code
-I create the entity Wallet and Transaction, on h2-database the parameter `entity` make tables.
+Using intellij, just go to apiApplication `src/main/java/com/mywallet/api/ApiApplication.java` and click the play button top-right.
+<br>
+Or you can open your project on cmd, and run:
+```cmd
+    ./mvnw spring-boot:run
+```
+and follow the steps below on `endpoints`
+<hr>
+
+##  Explain the structure
+
+I create the entity Wallet and Transaction, on h2-database the parameter The `@Entity` annotation allows JPA to map the class to a database table like this:
 
 | WALLET (field) | type       |
 |----------------|------------|
@@ -88,26 +99,96 @@ I create the entity Wallet and Transaction, on h2-database the parameter `entity
 | FROM_WALLET_ID      | FK - Wallet |
 | TO_WALLET_ID        | FK - Wallet |
 
-Using BigDecimal unless double or float, which the computers can't represent many decimal numbers. Imagine a Banking system Balance: 100.00
+#### Why use BigDecimal
+Using BigDecimal instead of double or float, which the computers can't represent many decimal numbers. Imagine a Banking system Balance: 100.00
 </br>Deposit: 0.10
 </br>Deposit: 0.10
 </br>Deposit: 0.10
 </br> Using `double` you might get *100.29999999999998*, This is why use BigDecimal because stores numbers as exact decimal values
 
-# Swagger
+### Code Structure
 
+The project uses a **layered architecture** where each layer has a specific responsibility, improving code organization, maintainability, and testability.
+
+- `controller/` → REST endpoints  
+- `service/` → business logic  
+- `repository/` → database access ()  
+- `model/` → JPA entities (Tables)
+- `dto/` → Data Transfer Objects used for request and response payloads between the API and the client
+
+
+
+<hr>
+
+## H2 database
+To access the database, be sure to copy this path into your browser and mirror these instructions below.
+```
+http://localhost:8080/h2-console/
+```
+|              | LOGIN                        |
+|--------------|------------------------------|
+| Driver Class | org.h2.Driver                |
+| JDBC URL     | jdbc:h2:file:./data/walletdb |
+| User Name    | sa                           |
+| Password     |                              |
+![Image h2-console](assets/h2console.png)
+
+## Swagger
+To access the API documentation created by Swagger, simply copy this path into your browser.
 ```
 http://localhost:8080/swagger-ui/index.html
 ```
 
-# H2 database
-```
-http://localhost:8080/h2-console/
-```
-|             | LOGIN                   |
-|-------------|-------------------------|
-|Driver Class | org.h2.Driver           |
-|JDBC URL | jdbc:h2:file:./data/walletdb |
-|User Name | sa                      |
-| Password |                         |
+<hr>
 
+## Endpoints
+| api endpoints   | Protocol | Description                      |
+|-----------------|----------|----------------------------------|
+| `/hello`        | GET      | Test endpoint                    |
+| `/wallets`      | POST     | Create a new Wallet              |
+| `/wallets/{id}` | GET      | list the wallet with selected id |
+
+
+### Create Wallet
+#### Endpoint POST: /wallets
+localhost:8080/wallets
+<br>Request Body - JSON
+```json
+    {
+  "accountNumber": "ACC001",
+  "balance": 100
+}
+```
+##### Notes:
+<ul>
+    <li>accountNumber is required</li>
+    <li>balance is optional (if isn't provide will start with a balance zero)</li>
+</ul>
+
+#### Endpoint GET: /wallets/{id}
+localhost:8080/wallets/1
+```json
+    {
+      "accountNumber": "ACC001",
+      "balance": 100,
+      "createdAt": "2026-03-14T09:52:28.56764",
+      "id": 1
+    }
+```
+##### Notes:
+<ul>
+    <li>It must have the ID when start the GET action</li>
+</ul>
+
+
+
+
+
+
+## Referencies
+- [spring Boot h2 database docs](https://www.baeldung.com/spring-boot-h2-database)
+- [insomnia download](https://insomnia.rest/)
+- [Postman](https://www.postman.com/downloads/)
+- [Springboot Initialize](https://start.spring.io/)
+- [Swagger](https://www.baeldung.com/swagger-2-documentation-for-spring-rest-api)
+- Some materials java DDD in my university [FIAP](https://www.fiap.com.br)
