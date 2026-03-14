@@ -47,9 +47,9 @@ public class Transaction {
     /**
      * Wallet that initiated the transaction
      * </br>
-     * This field is required because every transaction must have a source wallet
+     *
      **/
-    @ManyToOne(optional = false)
+    @ManyToOne()
     private Wallet fromWallet;
 
 
@@ -61,4 +61,52 @@ public class Transaction {
     @ManyToOne
     private Wallet toWallet;
 
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public TransactionType getType() {
+        return type;
+    }
+
+    public void setType(TransactionType type) {
+        this.type = type;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Wallet getFromWallet() {
+        return fromWallet;
+    }
+
+    public void setFromWallet(Wallet fromWallet) {
+        this.fromWallet = fromWallet;
+    }
+
+    public Wallet getToWallet() {
+        return toWallet;
+    }
+
+    public void setToWallet(Wallet toWallet) {
+        this.toWallet = toWallet;
+    }
 }
