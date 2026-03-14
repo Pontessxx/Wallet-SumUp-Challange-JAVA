@@ -9,7 +9,7 @@ import java.math.BigDecimal;
  * Contains the required data for POST request, returning o
  * All fields are mandatory and validated according to business rules.
  */
-public class WalletRequest {
+public class WalletRequestDTO {
 
     private String accountNumber;
     private BigDecimal balance;

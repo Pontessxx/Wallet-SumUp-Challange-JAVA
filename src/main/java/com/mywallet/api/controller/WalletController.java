@@ -1,6 +1,6 @@
 package com.mywallet.api.controller;
 
-import com.mywallet.api.dto.WalletRequest;
+import com.mywallet.api.dto.WalletRequestDTO;
 import com.mywallet.api.model.Wallet;
 import com.mywallet.api.service.WalletService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -33,7 +33,7 @@ public class WalletController {
                     "     * Balance with numbers below zero isn't permitted"
     )
     @PostMapping
-    public Wallet createWallet(@RequestBody WalletRequest request) {
+    public Wallet createWallet(@RequestBody WalletRequestDTO request) {
         return walletService.createWallet(request);
     }
 

@@ -1,6 +1,6 @@
 package com.mywallet.api.service;
 
-import com.mywallet.api.dto.WalletRequest;
+import com.mywallet.api.dto.WalletRequestDTO;
 import com.mywallet.api.model.Wallet;
 import com.mywallet.api.repository.WalletRepository;
 import org.springframework.stereotype.Service;
@@ -24,7 +24,7 @@ public class WalletService {
      * @return wallet created and persisted on system ( db )
      *
      **/
-    public Wallet createWallet(WalletRequest request){
+    public Wallet createWallet(WalletRequestDTO request){
 
         // If balance is null -> start with zero
         Wallet wallet = new Wallet();
