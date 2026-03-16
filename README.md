@@ -112,13 +112,13 @@ The project uses a **layered architecture** where each layer has a specific resp
 
 
 ## Endpoints
-| api endpoints              | Protocol | Description                      |
-|----------------------------|----------|----------------------------------|
-| `/hello`                   | GET      | Test endpoint                    |
-| `/wallets`                 | POST     | Create a new Wallet              |
-| `/wallets/{id}`            | GET      | list the wallet with selected id |
-| `/transactions/deposit/`   | POST     | Deposit money into wallet        |
-| `/transactions/withdraw/`  | POST     | Withdraw money into wallet       |
+| api endpoints                 | Protocol | Description                      |
+|-------------------------------|----------|----------------------------------|
+| `/hello`                      | GET      | Test endpoint                    |
+| `/wallets`                    | POST     | Create a new Wallet              |
+| `/wallets/{id}`               | GET      | list the wallet with selected id |
+| `/transactions/deposit/{id}`  | POST     | Deposit money into wallet        |
+| `/transactions/withdraw/{id}` | POST     | Withdraw money into wallet       |
 
 ### 1. Create a wallet
 #### `POST` /wallets
@@ -144,17 +144,16 @@ Request Body
 <hr>
 
 ### 2. Deposit money into the wallet
-#### `POST` /transactions/deposit/
+#### `POST` /transactions/deposit/{id}
 Deposits money into an existing wallet
 ```
-POST http://localhost:8080/transactions/deposit/
+POST http://localhost:8080/transactions/deposit/{id}
 ```
 
 Request Body
 
 ```json
     {
-      "walletId": 1,
       "amount": 100
     }
 ```
@@ -178,18 +177,17 @@ Response:
 
 
 ### 4. Withdraw money from the wallet
-#### `POST` /transactions/withdraw/
+#### `POST` /transactions/withdraw/{id}
 Withdraws money from an existing wallet
 This operation decreases the balance of the specified wallet
 ```
-POST http://localhost:8080/transactions/withdraw/
+POST http://localhost:8080/transactions/withdraw/{id}
 ```
 
 Request Body
 
 ```json
     {
-      "walletId": 1,
       "amount": 100
     }
 ```

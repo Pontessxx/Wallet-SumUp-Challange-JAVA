@@ -4,10 +4,7 @@ import com.mywallet.api.dto.TransactionRequestDTO;
 import com.mywallet.api.model.Wallet;
 import com.mywallet.api.service.TransactionService;
 import io.swagger.v3.oas.annotations.Operation;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/transactions")
@@ -35,10 +32,11 @@ public class TransactionController {
             summary = "Deposit money in wallet",
             description = "Adds money to a wallet. The transaction originates from the system (fromWallet = null)."
     )
-    @PostMapping("/deposit")
-    public Wallet deposit(@RequestBody TransactionRequestDTO request){
+    @PostMapping("/deposit/{id}")
+    public Wallet deposit( @PathVariable Long id,
+                           @RequestBody TransactionRequestDTO request){
         return transactionService.deposit(
-                request.getWalletId(),
+                id,
                 request.getAmount()
         );
     }
@@ -60,10 +58,11 @@ public class TransactionController {
             summary = "Withdraw money in wallet",
             description = "Removes money from a wallet. The transaction leaves the system (toWallet = null)."
     )
-    @PostMapping("/withdraw")
-    public Wallet withdraw(@RequestBody TransactionRequestDTO request){
+    @PostMapping("/withdraw/{id}")
+    public Wallet withdraw(@PathVariable Long id,
+                           @RequestBody TransactionRequestDTO request){
         return transactionService.withdraw(
-                request.getWalletId(),
+                id,
                 request.getAmount()
         );
     }
