@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/wallets")
@@ -67,7 +68,8 @@ public class WalletController {
             description = "Retrieves the current balance from wallet by its identifier"
     )
     @GetMapping("/{id}/balance")
-    public BigDecimal getWalletBalance(@PathVariable Long id){
-        return walletService.getWallet(id).getBalance();
+    public Map<String, BigDecimal> getWalletBalance(@PathVariable Long id) {
+        BigDecimal balance = walletService.getWallet(id).getBalance();
+        return Map.of("balance", balance);
     }
 }
